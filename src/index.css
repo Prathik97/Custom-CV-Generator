@@ -167,7 +167,10 @@ a:hover { text-decoration: underline; }
 .textarea-meta { display: flex; justify-content: flex-end; margin-top: 6px; }
 .word-count { font-size: 12px; color: var(--muted); }
 .warn-text { color: var(--warn); }
-.btn-generate { width: 100%; padding: 14px; font-size: 16px; }
+.generate-row { display: flex; align-items: center; gap: 16px; }
+.btn-generate { flex: 1; padding: 14px; font-size: 16px; }
+.btn-test { font-size: 13px; color: var(--muted); white-space: nowrap; border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 14px; }
+.btn-test:hover { color: var(--gold); border-color: var(--gold); }
 
 /* ── GENERATING ────────────────────────────────────────────────────────── */
 .generating-screen { max-width: 560px; margin: 60px auto; text-align: center; }

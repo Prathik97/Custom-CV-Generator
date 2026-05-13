@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function JDInput({ onGenerate, isGenerating }) {
+export default function JDInput({ onGenerate, onTestMode, isGenerating }) {
   const [jdText, setJdText] = useState('');
   const wordCount = jdText.trim().split(/\s+/).filter(Boolean).length;
   const tooShort = jdText.trim().length > 0 && wordCount < 100;
@@ -33,13 +33,18 @@ export default function JDInput({ onGenerate, isGenerating }) {
         </div>
       </div>
 
-      <button
-        className="btn-primary btn-generate"
-        onClick={handleGenerate}
-        disabled={!jdText.trim() || isGenerating}
-      >
-        {isGenerating ? 'Generating...' : 'Generate CV'}
-      </button>
+      <div className="generate-row">
+        <button
+          className="btn-primary btn-generate"
+          onClick={handleGenerate}
+          disabled={!jdText.trim() || isGenerating}
+        >
+          {isGenerating ? 'Generating...' : 'Generate CV'}
+        </button>
+        <button className="btn-ghost btn-test" onClick={onTestMode} title="Load mock output to test the UI and DOCX download without using the API">
+          ⚡ Test with sample data
+        </button>
+      </div>
     </div>
   );
 }

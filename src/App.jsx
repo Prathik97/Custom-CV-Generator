@@ -11,6 +11,7 @@ import { assembleCV } from './agent/assembleCV.js';
 import { generateDocx } from './docx/generateDocx.js';
 import { masterCV } from './data/masterCV.js';
 import { projectBank } from './data/projectBank.js';
+import { mockCV } from './data/mockCV.js';
 
 const STEPS = ['parse', 'select', 'bullets', 'summary', 'assemble'];
 
@@ -25,7 +26,8 @@ export default function App() {
 
   useEffect(() => {
     const stored = localStorage.getItem('anthropic_api_key');
-    if (stored) setHasApiKey(true);
+    const envKey = import.meta.env.VITE_ANTHROPIC_API_KEY;
+    if (stored || envKey) setHasApiKey(true);
   }, []);
 
   const runGeneration = async (jdText) => {
@@ -78,6 +80,11 @@ export default function App() {
     }
   };
 
+  const handleTestMode = () => {
+    setGeneratedCV(mockCV);
+    setScreen('review');
+  };
+
   const handleRegenerate = () => {
     setScreen('input');
     setGeneratedCV(null);
@@ -115,7 +122,7 @@ export default function App() {
 
       <main className="app-main">
         {screen === 'input' && (
-          <JDInput onGenerate={runGeneration} isGenerating={false} />
+          <JDInput onGenerate={runGeneration} onTestMode={handleTestMode} isGenerating={false} />
         )}
 
         {screen === 'generating' && (
